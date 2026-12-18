@@ -41,7 +41,7 @@ export default async function HomePage() {
     <div>
       {/* ── Fullscreen slideshow ──────────────────────────────────── */}
       {slides.length > 0 ? (
-        <HeroSlideshow slides={slides} />
+        <HeroSlideshow slides={slides} tagline={settings?.tagline} />
       ) : (
         <div className="flex h-screen items-center justify-center">
           <p className="text-sm text-white/40">

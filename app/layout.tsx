@@ -91,7 +91,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: {
       default: settings?.seoTitle ?? "Portfolio",
-      template: `%s — ${settings?.siteName ?? "Portfolio"}`,
+      template: `%s | ${settings?.siteName ?? "Portfolio"} | Photography & Video`,
     },
     description: settings?.seoDescription ?? "Photography & videography portfolio.",
   };

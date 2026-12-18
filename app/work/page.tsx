@@ -49,7 +49,7 @@ export default async function WorkPage() {
       <div className="mb-10">
         <h1 className="text-2xl tracking-tight text-white/90">Archive</h1>
         <p className="mt-2 text-sm leading-6 text-white/60">
-          All photography and videography projects.
+          All photography & video projects.
         </p>
       </div>
 

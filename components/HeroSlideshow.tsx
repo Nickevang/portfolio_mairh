@@ -22,7 +22,7 @@ const SWIPE_MIN      = 50   // px threshold to register a swipe
 
 type Dir = 'forward' | 'backward'
 
-export function HeroSlideshow({slides}: {slides: Slide[]}) {
+export function HeroSlideshow({slides, tagline}: {slides: Slide[]; tagline?: string | null}) {
   const [active, setActive]       = useState(0)
   const [outgoing, setOutgoing]   = useState<number | null>(null)
   const [dir, setDir]             = useState<Dir>('forward')
@@ -139,6 +139,11 @@ export function HeroSlideshow({slides}: {slides: Slide[]}) {
 
   return (
     <div ref={containerRef} className="relative h-screen w-full overflow-hidden bg-black">
+      {tagline && (
+        <p className="absolute left-8 top-6 z-10 text-xs tracking-widest uppercase text-white/60 md:left-16 lg:left-24">
+          {tagline}
+        </p>
+      )}
       {/* ── Slides ─────────────────────────────────────────────────────── */}
       {slides.map((slide, i) => {
         const isActive = i === active
@@ -164,7 +169,7 @@ export function HeroSlideshow({slides}: {slides: Slide[]}) {
           >
             <Image
               src={slide.imageUrl}
-              alt={slide.title}
+              alt=""
               fill
               className="object-cover"
               sizes="100vw"

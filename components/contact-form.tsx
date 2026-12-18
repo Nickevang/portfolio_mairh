@@ -72,6 +72,24 @@ export function ContactForm({endpoint}: Props) {
       </div>
 
       <div>
+        <label htmlFor="inquiry" className="mb-1.5 block text-xs text-white/50">
+          Inquiry type <span className="text-white/30">(optional)</span>
+        </label>
+        <select
+          id="inquiry"
+          name="inquiry"
+          defaultValue=""
+          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/90 outline-none focus:border-white/30 focus:ring-0 [&>option]:bg-black"
+        >
+          <option value="">Select…</option>
+          <option>Concert / Event</option>
+          <option>Video / Editing</option>
+          <option>Print / Exhibition</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div>
         <label htmlFor="message" className="mb-1.5 block text-xs text-white/50">
           Message
         </label>

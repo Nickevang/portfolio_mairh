@@ -12,6 +12,7 @@ export async function Footer() {
     {href: settings?.vimeo, label: 'Vimeo'},
     {href: settings?.youtube, label: 'YouTube'},
     {href: settings?.linkedin, label: 'LinkedIn'},
+    {href: settings?.contactEmail && `mailto:${settings.contactEmail}`, label: 'Email'},
   ].filter((s): s is {href: string; label: string} => Boolean(s.href))
 
   return (
