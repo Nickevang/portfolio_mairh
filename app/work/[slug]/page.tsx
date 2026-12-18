@@ -1,6 +1,6 @@
 import {notFound} from 'next/navigation'
 import Image from 'next/image'
-import Link from 'next/link'
+import {ProjectSideNav, ProjectFooterNav} from '@/components/project-nav'
 import {PortableText} from 'next-sanity'
 import type {Metadata} from 'next'
 
@@ -48,7 +48,9 @@ export default async function ProjectPage({params}: Props) {
 
   const sequence = project.siblings?.length ? project.siblings : projects
   const pos = sequence.findIndex((p) => p.slug === slug)
-  const nextProject = sequence.length > 1 && pos !== -1 ? sequence[(pos + 1) % sequence.length] : null
+  const hasNav = sequence.length > 1 && pos !== -1
+  const prevProject = sequence[(pos - 1 + sequence.length) % sequence.length]
+  const nextProject = sequence[(pos + 1) % sequence.length]
 
   // Transform raw sections into rendered sections with pre-built URLs
   const renderedSections: RenderedSection[] | null =
@@ -188,15 +190,11 @@ export default async function ProjectPage({params}: Props) {
         </section>
       )}
 
-      {nextProject && (
-        <nav className="mt-16 border-t border-white/10 pt-8 text-right">
-          <Link href={`/work/${nextProject.slug}`} className="group inline-block">
-            <span className="block text-xs uppercase tracking-widest text-white/30">Next project</span>
-            <span className="mt-1 block text-xl font-light text-white/80 transition-colors group-hover:text-white">
-              {nextProject.title} →
-            </span>
-          </Link>
-        </nav>
+      {hasNav && (
+        <>
+          <ProjectSideNav prev={prevProject} next={nextProject} />
+          <ProjectFooterNav prev={prevProject} next={nextProject} />
+        </>
       )}
     </article>
   )
