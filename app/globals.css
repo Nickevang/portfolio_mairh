@@ -42,3 +42,9 @@ body {
   from { opacity: 1; }
   to   { opacity: 0; }
 }
+
+.protect-img img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}

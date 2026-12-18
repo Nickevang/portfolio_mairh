@@ -20,7 +20,7 @@ export async function Footer() {
       <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 sm:flex-row sm:items-center">
         <p className="text-xs text-white/30">
           &copy; {new Date().getFullYear()}{' '}
-          {settings?.siteName ?? 'Portfolio'}
+          {settings?.siteName ?? 'Portfolio'}. All rights reserved.
         </p>
 
         {socialLinks.length > 0 && (

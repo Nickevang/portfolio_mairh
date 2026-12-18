@@ -5,6 +5,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { ImageGuard } from "@/components/image-guard";
 import { sanityFetch } from "@/lib/sanity.client";
 import { siteSettingsQuery, type SiteSettings } from "@/lib/sanity.queries";
 
@@ -132,6 +133,7 @@ export default async function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <Analytics />
+        <ImageGuard />
       </body>
     </html>
   );
