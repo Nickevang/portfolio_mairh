@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import {useRef} from 'react'
+import {useEffect, useRef} from 'react'
 import {X, ChevronLeft, ChevronRight} from 'lucide-react'
 
 export interface LightboxImage {
@@ -26,6 +26,12 @@ export function Lightbox({
   onNext: () => void
 }) {
   const touchX = useRef<number | null>(null)
+
+  useEffect(() => {
+    for (const i of [index + 1, index - 1]) {
+      new window.Image().src = items[(i + items.length) % items.length].fullSrc
+    }
+  }, [index, items])
 
   return (
     <div
@@ -83,6 +89,7 @@ export function Lightbox({
             objectFit: 'contain',
           }}
           className="rounded-lg"
+          unoptimized
           priority
         />
       </div>

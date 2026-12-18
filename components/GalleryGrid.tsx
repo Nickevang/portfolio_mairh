@@ -126,6 +126,7 @@ function Lightbox({
           }}
           className="rounded-lg"
           priority
+          unoptimized
         />
       </div>
 

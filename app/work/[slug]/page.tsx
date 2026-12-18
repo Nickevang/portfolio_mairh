@@ -75,7 +75,7 @@ export default async function ProjectPage({params}: Props) {
           images: (section.images ?? []).map((img, i): RenderedImage => ({
             _key: img._key,
             src: urlForImage(img.asset).width(1200).url(),
-            fullSrc: urlForImage(img.asset).width(2400).url(),
+            fullSrc: urlForImage(img.asset).width(2400).quality(85).auto('format').url(),
             width: img.dimensions?.width ?? 1200,
             height: img.dimensions?.height ?? 900,
             alt: `${project.title} — ${i + 1}`,
@@ -132,7 +132,7 @@ export default async function ProjectPage({params}: Props) {
               .map((img, i) => ({
                 key: img._key ?? String(i),
                 src: urlForImage(img).width(900).url(),
-                fullSrc: urlForImage(img).width(2400).url(),
+                fullSrc: urlForImage(img).width(2400).quality(85).auto('format').url(),
                 width: img.dimensions?.width ?? 900,
                 height: img.dimensions?.height ?? 1200,
                 lqip: img.lqip ?? undefined,
