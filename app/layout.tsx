@@ -8,6 +8,7 @@ import { Footer } from "@/components/footer";
 import { ImageGuard } from "@/components/image-guard";
 import { sanityFetch } from "@/lib/sanity.client";
 import { siteSettingsQuery, type SiteSettings } from "@/lib/sanity.queries";
+import { urlForImage } from "@/lib/sanity.image";
 
 const geistSans = Geist({
   variable: "--font-geist",
@@ -89,12 +90,19 @@ const astyCF = localFont({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await sanityFetch<SiteSettings>(siteSettingsQuery);
+  const name = settings?.siteName ?? "Portfolio";
+  const title = `${name} — Photography & Video`;
+  const description = settings?.seoDescription ?? "Photography & video portfolio.";
+  const shareImage = settings?.ogImage ?? settings?.featuredProjects?.[0]?.coverImage;
+  const images = shareImage
+    ? [{ url: urlForImage(shareImage).width(1200).height(630).fit("crop").url(), width: 1200, height: 630 }]
+    : undefined;
   return {
-    title: {
-      default: settings?.seoTitle ?? "Portfolio",
-      template: `%s | ${settings?.siteName ?? "Portfolio"} | Photography & Video`,
-    },
-    description: settings?.seoDescription ?? "Photography & videography portfolio.",
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://marykotsopoulou.com"),
+    title: { default: title, template: `%s — ${name}` },
+    description,
+    openGraph: { type: "website", siteName: name, title, description, images },
+    twitter: { card: "summary_large_image", title, description, images: images?.map((i) => i.url) },
   };
 }
 

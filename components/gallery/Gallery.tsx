@@ -27,23 +27,14 @@ export function Gallery({sections}: {sections: RenderedSection[]}) {
           return <GallerySection key={row[0]._key} section={row[0]} />
         }
         return (
-          <div
-            key={i}
-            style={{
-              display: 'flex',
-              gap: '1.5rem',
-              alignItems: 'flex-start',
-            }}
-          >
+          <div key={i} className="flex flex-col gap-6 sm:flex-row sm:items-start">
             {row.map(section => {
               const pct = section.sectionWidth ?? Math.round(100 / row.length)
               return (
                 <div
                   key={section._key}
-                  style={{
-                    flex: `0 0 calc(${pct}% - 0.75rem)`,
-                    minWidth: 0,
-                  }}
+                  className="min-w-0 sm:[flex:0_0_calc(var(--pct)-0.75rem)]"
+                  style={{'--pct': `${pct}%`} as React.CSSProperties}
                 >
                   <GallerySection section={section} />
                 </div>

@@ -35,8 +35,8 @@ export function ContactForm({endpoint}: Props) {
 
   if (status === 'success') {
     return (
-      <div className="rounded-2xl border border-white/10 p-8 text-center">
-        <p className="text-sm text-white/70">Message sent. I&apos;ll be in touch soon.</p>
+      <div role="status" className="rounded-2xl border border-white/10 p-8 text-center">
+        <p className="text-sm text-white/70">Message sent! I&apos;ll be in touch soon.</p>
       </div>
     )
   }
@@ -82,9 +82,11 @@ export function ContactForm({endpoint}: Props) {
           className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/90 outline-none focus:border-white/30 focus:ring-0 [&>option]:bg-black"
         >
           <option value="">Select…</option>
-          <option>Concert / Event</option>
+          <option>Concert / Live Event</option>
+          <option>Commercial / Editorial</option>
           <option>Video / Editing</option>
-          <option>Print / Exhibition</option>
+          <option>Prints / Zine</option>
+          <option>Exhibition / Press</option>
           <option>Other</option>
         </select>
       </div>

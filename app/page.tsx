@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import {sanityFetch, sanityDataset, sanityProjectId} from '@/lib/sanity.client'
-import {urlForImage} from '@/lib/sanity.image'
+import {urlForImage, hotspotPosition} from '@/lib/sanity.image'
 import {siteSettingsQuery, projectsQuery, type SiteSettings, type ProjectListItem} from '@/lib/sanity.queries'
 import {HeroSlideshow, type Slide} from '@/components/HeroSlideshow'
 
@@ -35,6 +35,7 @@ export default async function HomePage() {
       tagline: p.tagline ?? undefined,
       imageUrl: urlForImage(p.coverImage).width(1920).url(),
       lqip: p.lqip ?? undefined,
+      objectPosition: hotspotPosition(p.coverImage),
     }))
 
   return (

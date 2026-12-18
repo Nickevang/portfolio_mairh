@@ -89,7 +89,7 @@ export const siteSettings = defineType({
       type: 'array',
       of: [{type: 'string'}],
       options: {layout: 'tags'},
-      description: 'e.g. Photography, Videography, Direction.',
+      description: 'e.g. Photography, Video, Direction.',
     }),
 
     // ─── Contact ────────────────────────────────────────────────────────────
@@ -105,6 +105,21 @@ export const siteSettings = defineType({
       type: 'text',
       rows: 3,
       description: 'Short intro paragraph shown above the contact form.',
+    }),
+    defineField({
+      name: 'services',
+      title: 'Services',
+      type: 'array',
+      description: 'Listed on the Contact page.',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            {name: 'title', title: 'Title', type: 'string'},
+            {name: 'description', title: 'Description', type: 'string'},
+          ],
+        },
+      ],
     }),
     defineField({
       name: 'contactEmail',

@@ -1,11 +1,12 @@
 import {notFound} from 'next/navigation'
 import Image from 'next/image'
+import Link from 'next/link'
 import {PortableText} from 'next-sanity'
 import type {Metadata} from 'next'
 
 import {sanityFetch} from '@/lib/sanity.client'
 import {urlForImage} from '@/lib/sanity.image'
-import {projectBySlugQuery, projectSlugsQuery, type ProjectDetail} from '@/lib/sanity.queries'
+import {projectBySlugQuery, projectSlugsQuery, projectsQuery, type ProjectDetail, type ProjectListItem} from '@/lib/sanity.queries'
 import {MuxPlayer} from '@/components/MuxPlayer'
 import {GalleryGrid, type GalleryItem, type GalleryLayout} from '@/components/GalleryGrid'
 import {ProjectCard, type ProjectCardData} from '@/components/project-card'
@@ -32,15 +33,22 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 
   return {
     title: project.title,
-    openGraph: ogImageUrl ? {images: [{url: ogImageUrl}]} : undefined,
+    openGraph: {title: project.title, images: ogImageUrl ? [{url: ogImageUrl}] : undefined},
   }
 }
 
 export default async function ProjectPage({params}: Props) {
   const {slug} = await params
-  const project = await sanityFetch<ProjectDetail>(projectBySlugQuery, {slug})
+  const [project, projects] = await Promise.all([
+    sanityFetch<ProjectDetail>(projectBySlugQuery, {slug}),
+    sanityFetch<ProjectListItem[]>(projectsQuery),
+  ])
 
   if (!project || !project._id) notFound()
+
+  const sequence = project.siblings?.length ? project.siblings : projects
+  const pos = sequence.findIndex((p) => p.slug === slug)
+  const nextProject = sequence.length > 1 && pos !== -1 ? sequence[(pos + 1) % sequence.length] : null
 
   // Transform raw sections into rendered sections with pre-built URLs
   const renderedSections: RenderedSection[] | null =
@@ -78,19 +86,19 @@ export default async function ProjectPage({params}: Props) {
         }))
       : null
 
-  const publishedDate = project.publishedAt
-    ? new Intl.DateTimeFormat('en-US', {year: 'numeric', month: 'long'}).format(
-        new Date(project.publishedAt),
-      )
-    : null
+  const meta = [
+    project.publishedAt && new Date(project.publishedAt).getFullYear(),
+    project.role,
+    project.location,
+  ].filter(Boolean)
 
   return (
     <article className="mx-auto w-full max-w-4xl px-4 py-10">
       {/* Header */}
       <header className="mb-8">
         <h1 className="text-3xl font-light tracking-tight text-white/90">{project.title}</h1>
-        {publishedDate && (
-          <p className="mt-2 text-sm text-white/40">{publishedDate}</p>
+        {meta.length > 0 && (
+          <p className="mt-2 text-sm text-white/40">{meta.join(' · ')}</p>
         )}
       </header>
 
@@ -178,6 +186,17 @@ export default async function ProjectPage({params}: Props) {
             })}
           </div>
         </section>
+      )}
+
+      {nextProject && (
+        <nav className="mt-16 border-t border-white/10 pt-8 text-right">
+          <Link href={`/work/${nextProject.slug}`} className="group inline-block">
+            <span className="block text-xs uppercase tracking-widest text-white/30">Next project</span>
+            <span className="mt-1 block text-xl font-light text-white/80 transition-colors group-hover:text-white">
+              {nextProject.title} →
+            </span>
+          </Link>
+        </nav>
       )}
     </article>
   )

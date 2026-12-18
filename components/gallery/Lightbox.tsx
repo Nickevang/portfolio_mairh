@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import {useRef} from 'react'
 import {X, ChevronLeft, ChevronRight} from 'lucide-react'
 
 export interface LightboxImage {
@@ -24,10 +25,19 @@ export function Lightbox({
   onPrev: () => void
   onNext: () => void
 }) {
+  const touchX = useRef<number | null>(null)
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/95"
       onClick={onClose}
+      onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        if (touchX.current === null || items.length < 2) return
+        const dx = e.changedTouches[0].clientX - touchX.current
+        touchX.current = null
+        if (Math.abs(dx) > 50) (dx > 0 ? onPrev : onNext)()
+      }}
     >
       <button
         className="absolute top-4 right-4 p-2 text-white/50 hover:text-white transition-colors"

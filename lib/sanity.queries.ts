@@ -83,6 +83,9 @@ export interface ProjectDetail {
   subprojects: SubprojectItem[] | null
   description: unknown[] | null
   publishedAt: string | null
+  role: string | null
+  location: string | null
+  siblings: {title: string; slug: string}[] | null
 }
 
 export interface SiteSettings {
@@ -97,6 +100,7 @@ export interface SiteSettings {
   disciplines: string[] | null
   contactHeading: string | null
   contactNote: string | null
+  services: {_key: string; title: string | null; description: string | null}[] | null
   contactEmail: string | null
   instagram: string | null
   vimeo: string | null
@@ -139,6 +143,7 @@ export const siteSettingsQuery = /* groq */ `
     disciplines,
     contactHeading,
     contactNote,
+    services,
     contactEmail,
     instagram,
     vimeo,
@@ -227,7 +232,10 @@ export const projectBySlugQuery = /* groq */ `
       }
     },
     description,
-    publishedAt
+    publishedAt,
+    role,
+    location,
+    "siblings": *[_type == "project" && ^._id in subprojects[]._ref][0].subprojects[]->{title, "slug": slug.current}
   }
 `
 

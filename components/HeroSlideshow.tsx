@@ -12,6 +12,7 @@ export interface Slide {
   tagline?: string
   imageUrl: string
   lqip?: string
+  objectPosition?: string
 }
 
 const DWELL_MS       = 5500
@@ -138,7 +139,7 @@ export function HeroSlideshow({slides, tagline}: {slides: Slide[]; tagline?: str
   if (!slides.length) return null
 
   return (
-    <div ref={containerRef} className="relative h-screen w-full overflow-hidden bg-black">
+    <div ref={containerRef} className="relative h-svh w-full overflow-hidden bg-black">
       {tagline && (
         <p className="absolute left-8 top-6 z-10 text-xs tracking-widest uppercase text-white/60 md:left-16 lg:left-24">
           {tagline}
@@ -172,6 +173,7 @@ export function HeroSlideshow({slides, tagline}: {slides: Slide[]; tagline?: str
               alt=""
               fill
               className="object-cover"
+              style={{objectPosition: slide.objectPosition}}
               sizes="100vw"
               priority={i === 0}
               placeholder={slide.lqip ? 'blur' : 'empty'}

@@ -26,6 +26,18 @@ export const project = defineType({
       description: 'Short text shown under the title in the homepage slideshow (optional).',
     }),
     defineField({
+      name: 'role',
+      title: 'Role',
+      type: 'string',
+      description: 'Shown under the title, e.g. Photography, Video & Editing.',
+    }),
+    defineField({
+      name: 'location',
+      title: 'Location',
+      type: 'string',
+      description: 'Shown under the title, e.g. Thessaloniki.',
+    }),
+    defineField({
       name: 'coverImage',
       title: 'Cover Image',
       type: 'image',

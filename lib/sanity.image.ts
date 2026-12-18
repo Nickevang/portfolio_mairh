@@ -13,3 +13,8 @@ export function urlForImage(source: SanityImageSource) {
   return builder.image(source)
 }
 
+
+export function hotspotPosition(source: SanityImageSource) {
+  const h = (source as {hotspot?: {x: number; y: number}} | null)?.hotspot
+  return h ? `${h.x * 100}% ${h.y * 100}%` : undefined
+}
